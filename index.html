@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21151c">
+<meta name="description" content="용암 동굴 속 WOONIVERSE 물리 자료실. 단원별 PDF 학습지와 HTML 수업 자료를 찾아보세요.">
+<title>WOONIVERSE · 지하 물리 자료실</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 10L9 26L16 12L21 23L31 4' fill='none' stroke='%23ffb557' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="cave.webp" media="(aspect-ratio > 1/1)">
+<link rel="preload" as="image" href="cave-mobile.webp" media="(max-aspect-ratio:1/1)">
+<link rel="stylesheet" href="core.css">
+<link rel="stylesheet" href="catalog.css">
+<script>
+if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ let first=true
+ try{first=!sessionStorage.getItem('core-arrived')}catch{}
+ if(first){
+  document.documentElement.classList.add('descending')
+  window.entryGuard=setTimeout(()=>document.documentElement.classList.remove('descending'),5500)
+ }
+}
+</script>
+</head>
+<body>
+<main id="map">
+<div id="panorama" aria-hidden="true">
+ <div class="falls"><i></i><i></i></div>
+ <div class="falls"><i></i><i></i></div>
+ <div class="falls"><i></i><i></i></div>
+</div>
+<div class="shade" aria-hidden="true"></div>
+<div id="embers" aria-hidden="true"></div>
+<header class="maphead">
+ <div>
+  <div class="brand"><i class="insignia"><i class="insignia-star"></i></i>WOONIVERSE</div>
+  <h1>지하 물리 자료실</h1>
+  <p>건물을 눌러 단원별 수업 자료를 열어 보세요.</p>
+ </div>
+ <nav aria-label="자료 찾기">
+  <button id="search" class="glass" aria-label="자료 검색"><i data-icon="search"></i><span>자료 검색</span></button>
+  <button id="all" class="glass"><i data-icon="book"></i>전체 자료</button>
+ </nav>
+</header>
+<section id="scene" aria-label="3D 단원 지도"><canvas id="world"></canvas><div id="fx"></div><div id="pins"></div></section>
+<footer class="foot">
+ <div class="rotate glass">
+  <button id="left" data-icon="left" aria-label="왼쪽으로 회전"></button>
+  <span class="hint">드래그로 회전</span>
+  <button id="reset" data-icon="reset" aria-label="처음 시점으로" title="처음 시점으로"></button>
+  <button id="right" data-icon="right" aria-label="오른쪽으로 회전"></button>
+  <button id="spin" aria-label="자동 회전" aria-pressed="false"><i></i><span>자동 회전</span></button>
+  <button id="replay" aria-label="입장 장면 다시 보기" title="입장 장면 다시 보기"><i data-icon="down"></i><span>입장 장면</span></button>
+ </div>
+ <nav id="dock" aria-label="단원 바로가기" class="glass"></nav>
+</footer>
+</main>
+<aside id="entry" aria-label="지하 자료실 도착">
+ <div id="shaft"></div><div id="gateL" class="gate"></div><div id="gateR" class="gate"></div>
+ <div id="floor">
+   <div class="brand"><i class="insignia"><i class="insignia-star"></i></i>WOONIVERSE</div>
+   <b>지하 물리 자료실</b><i data-icon="down"></i>
+ </div>
+ <button id="skip" class="glass">건너뛰기 ›</button>
+</aside>
+<noscript>자료를 보려면 자바스크립트를 켜 주세요.</noscript>
+<script>
+if(location.hostname.endsWith('.github.io'))document.write('<script src="./file-index.js"><\/script>')
+</script>
+<script src="materials.js"></script>
+<script src="gpu.js"></script>
+<script src="island.js"></script>
+<script src="core.js"></script>
+<script src="catalog.js"></script>
+<script src="entry.js"></script>
+</body></html>
